@@ -1,8 +1,7 @@
 #!/usr/bin/python3
-"""Gather data from an API and display employee TODO list progress."""
+"""Gather data from an API for a given employee's TODO list progress."""
 import requests
 import sys
-
 
 if __name__ == "__main__":
     employee_id = int(sys.argv[1])
@@ -14,11 +13,11 @@ if __name__ == "__main__":
     ).json()
 
     employee_name = user.get("name")
-    done_tasks = [t for t in todos if t.get("completed")]
-    total = len(todos)
-    done = len(done_tasks)
+    total_tasks = len(todos)
+    done_tasks = [task for task in todos if task.get("completed")]
 
     print("Employee {} is done with tasks({}/{}):".format(
-        employee_name, done, total))
+        employee_name, len(done_tasks), total_tasks))
+
     for task in done_tasks:
         print("\t {}".format(task.get("title")))
